@@ -1,393 +1,239 @@
 <title>Avance 3Q 2026 — Arrendamiento</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
-
 <style>
-/* ── TOKENS ── */
 :root {
-  --navy:        #0C2340;
-  --navy-deep:   #081929;
-  --navy-mid:    #1A3A5C;
-  --gold:        #B8943A;
-  --gold-light:  #D4AD55;
-  --green:       #1D6B4F;
-  --green-light: #25875F;
-  --red:         #9B2335;
-  --siena:       #C05C1A;
-  --slate:       #7A92A8;
-  --slate-muted: #A8BCCC;
-  --amber:       #9B6000;
-
-  --bg:          #F4F7FA;
-  --surface:     #FFFFFF;
-  --surface-2:   #EBF0F6;
-  --surface-alt: #F7FAFD;
-  --border:      #D0DCE8;
-  --text-main:   #0C2340;
-  --text-body:   #2E4562;
-  --text-muted:  #5C7A96;
-
-  --ok:      #1D6B4F; --ok-bg:   #E6F4EE;
-  --warn:    #9B6000; --warn-bg: #FEF6E4;
-  --danger:  #9B2335; --danger-bg:#FDEDEF;
-  --idle:    #4A6072; --idle-bg: #E8EFF5;
-
-  --radius: 6px;
-  --shadow: 0 2px 12px rgba(12,35,64,.08), 0 1px 3px rgba(12,35,64,.04);
+  --navy:#0C2340; --navy-deep:#081929; --navy-mid:#1A3A5C;
+  --gold:#B8943A; --gold-light:#D4AD55;
+  --green:#1D6B4F; --green-light:#25875F;
+  --red:#9B2335; --siena:#C05C1A; --slate:#7A92A8;
+  --amber:#9B6000;
+  --bg:#F4F7FA; --surface:#FFFFFF; --surface-2:#EBF0F6; --surface-alt:#F7FAFD;
+  --border:#D0DCE8; --text-main:#0C2340; --text-body:#2E4562; --text-muted:#5C7A96;
+  --ok:#1D6B4F; --ok-bg:#E6F4EE;
+  --warn:#9B6000; --warn-bg:#FEF6E4;
+  --danger:#9B2335; --danger-bg:#FDEDEF;
+  --idle:#4A6072; --idle-bg:#E8EFF5;
+  --radius:6px; --shadow:0 2px 12px rgba(12,35,64,.08),0 1px 3px rgba(12,35,64,.04);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:          #060F1C;
-    --surface:     #0C2340;
-    --surface-2:   #0F2B4A;
-    --surface-alt: #0A1E35;
-    --border:      #1E3D5C;
-    --text-main:   #E4EDF5;
-    --text-body:   #A8BCCC;
-    --text-muted:  #6A8BA8;
-    --ok-bg:    #0A2B1F;
-    --warn-bg:  #261800;
-    --danger-bg:#2B0A10;
-    --idle-bg:  #0E1E2C;
-    --shadow: 0 2px 12px rgba(0,0,0,.35);
-    color-scheme: dark;
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#060F1C; --surface:#0C2340; --surface-2:#0F2B4A; --surface-alt:#0A1E35;
+    --border:#1E3D5C; --text-main:#E4EDF5; --text-body:#A8BCCC; --text-muted:#6A8BA8;
+    --ok-bg:#0A2B1F; --warn-bg:#261800; --danger-bg:#2B0A10; --idle-bg:#0E1E2C;
+    --shadow:0 2px 12px rgba(0,0,0,.35); color-scheme:dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg:          #060F1C;
-  --surface:     #0C2340;
-  --surface-2:   #0F2B4A;
-  --surface-alt: #0A1E35;
-  --border:      #1E3D5C;
-  --text-main:   #E4EDF5;
-  --text-body:   #A8BCCC;
-  --text-muted:  #6A8BA8;
-  --ok-bg:    #0A2B1F;
-  --warn-bg:  #261800;
-  --danger-bg:#2B0A10;
-  --idle-bg:  #0E1E2C;
-  --shadow: 0 2px 12px rgba(0,0,0,.35);
-  color-scheme: dark;
+:root[data-theme="dark"]{
+  --bg:#060F1C; --surface:#0C2340; --surface-2:#0F2B4A; --surface-alt:#0A1E35;
+  --border:#1E3D5C; --text-main:#E4EDF5; --text-body:#A8BCCC; --text-muted:#6A8BA8;
+  --ok-bg:#0A2B1F; --warn-bg:#261800; --danger-bg:#2B0A10; --idle-bg:#0E1E2C;
+  --shadow:0 2px 12px rgba(0,0,0,.35); color-scheme:dark;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',system-ui,sans-serif;font-size:15px;line-height:1.65;
+  background:var(--bg);color:var(--text-body);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.page{max-width:980px;margin:0 auto;padding:1.6rem 0 4rem}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'Source Sans 3', system-ui, sans-serif;
-  font-size: 15px; line-height: 1.65;
-  background: var(--bg); color: var(--text-body);
-  -webkit-font-smoothing: antialiased;
-  padding-left: max(16px, env(safe-area-inset-left,0px));
-  padding-right: max(16px, env(safe-area-inset-right,0px));
-  padding-block: 0;
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* HEADER */
+.report-header{background:var(--navy);color:#fff;border-radius:10px;padding:2.2rem 2.6rem;
+  margin-bottom:1.5rem;position:relative;overflow:hidden}
+.report-header::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;
+  border-radius:50%;background:var(--gold);opacity:.07}
+.report-header::after{content:'';position:absolute;bottom:-80px;left:30%;width:180px;height:180px;
+  border-radius:50%;background:var(--slate);opacity:.06}
+.header-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gold-light);margin-bottom:.4rem}
+.header-title{font-family:'DM Serif Display',Georgia,serif;font-size:2.2rem;line-height:1.15;
+  color:#fff;text-wrap:balance;margin-bottom:1.1rem}
+.header-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.8rem;font-size:13px;
+  color:rgba(255,255,255,.6);position:relative;z-index:1}
+.header-meta span strong{color:rgba(255,255,255,.9)}
+.header-badge{display:inline-flex;align-items:center;gap:.35rem;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;padding:.25rem .75rem;font-size:11.5px;font-weight:600;color:#fff;
+  position:absolute;top:1.4rem;right:2rem}
 
-.page { max-width: 980px; margin: 0 auto; padding: 1.6rem 0 4rem; }
+/* TILES */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.1rem 1.3rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tile-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.tile-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.09em;color:var(--text-muted);margin-bottom:.3rem}
+.tile-val{font-family:'DM Serif Display',Georgia,serif;font-size:1.95rem;
+  color:var(--text-main);line-height:1;font-variant-numeric:tabular-nums}
+.tile-sub{font-size:11.5px;color:var(--text-muted);margin-top:.3rem}
 
-/* ── HEADER ── */
-.report-header {
-  background: var(--navy);
-  color: #fff;
-  border-radius: 10px;
-  padding: 2.2rem 2.6rem;
-  margin-bottom: 1.5rem;
-  position: relative; overflow: hidden;
-}
-.report-header::before {
-  content:''; position:absolute; top:-60px; right:-60px;
-  width:260px; height:260px; border-radius:50%;
-  background:var(--gold); opacity:.07;
-}
-.report-header::after {
-  content:''; position:absolute; bottom:-80px; left:30%;
-  width:180px; height:180px; border-radius:50%;
-  background:var(--slate); opacity:.06;
-}
-.header-eyebrow {
-  font-family:'IBM Plex Mono',monospace;
-  font-size:11px; letter-spacing:.12em; text-transform:uppercase;
-  color:var(--gold-light); margin-bottom:.4rem;
-}
-.header-title {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:2.2rem; line-height:1.15; color:#fff;
-  text-wrap:balance; margin-bottom:1.1rem;
-}
-.header-meta {
-  display:flex; flex-wrap:wrap; gap:.4rem 1.8rem;
-  font-size:13px; color:rgba(255,255,255,.6);
-  position:relative; z-index:1;
-}
-.header-meta span strong { color:rgba(255,255,255,.9); }
-.header-badge {
-  display:inline-flex; align-items:center; gap:.35rem;
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:20px; padding:.25rem .75rem;
-  font-size:11.5px; font-weight:600; color:#fff;
-  position:absolute; top:1.4rem; right:2rem;
-}
+/* CARDS */
+.obj-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:1.2rem}
+.obj-card-header{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.6rem;
+  border-bottom:1px solid var(--border);background:var(--surface-2)}
+.obj-number{font-family:'DM Serif Display',Georgia,serif;font-size:1.7rem;
+  color:var(--gold);line-height:1;min-width:2.2rem;padding-top:.05rem}
+.obj-header-text{flex:1;min-width:0}
+.obj-title{font-family:'DM Serif Display',Georgia,serif;font-size:1.08rem;
+  color:var(--text-main);line-height:1.3}
+.obj-meta{font-size:12px;color:var(--text-muted);margin-top:.2rem}
+.obj-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;padding:.3rem .7rem;border-radius:20px;
+  white-space:nowrap;flex-shrink:0}
+.badge-done{background:var(--ok-bg);color:var(--ok)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.badge-danger{background:var(--danger-bg);color:var(--danger)}
+.badge-progress{background:var(--idle-bg);color:var(--idle)}
+.obj-body{padding:1.3rem 1.6rem}
 
-/* ── KPI TILES ── */
-.tiles {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:1rem; margin-bottom:1.5rem;
-}
-@media(max-width:600px){ .tiles{ grid-template-columns:1fr; } }
-.tile {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); padding:1.1rem 1.3rem;
-  box-shadow:var(--shadow); position:relative; overflow:hidden;
-}
-.tile-accent { position:absolute; top:0; left:0; right:0; height:3px; }
-.tile-label {
-  font-family:'IBM Plex Mono',monospace;
-  font-size:9.5px; text-transform:uppercase; letter-spacing:.09em;
-  color:var(--text-muted); margin-bottom:.3rem;
-}
-.tile-val {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:1.95rem; color:var(--text-main); line-height:1;
-  font-variant-numeric:tabular-nums;
-}
-.tile-sub { font-size:11.5px; color:var(--text-muted); margin-top:.3rem; }
+/* SECTION LABEL */
+.section-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--text-muted);margin-bottom:.6rem}
 
-/* ── OBJECTIVE CARDS ── */
-.obj-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:8px; box-shadow:var(--shadow);
-  overflow:hidden; margin-bottom:1.2rem;
-}
-.obj-card-header {
-  display:flex; align-items:flex-start; gap:1rem;
-  padding:1.1rem 1.6rem; border-bottom:1px solid var(--border);
-  background:var(--surface-2);
-}
-.obj-number {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:1.7rem; color:var(--gold); line-height:1;
-  min-width:2.2rem; padding-top:.05rem;
-}
-.obj-header-text { flex:1; min-width:0; }
-.obj-title {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:1.08rem; color:var(--text-main); line-height:1.3;
-}
-.obj-meta { font-size:12px; color:var(--text-muted); margin-top:.2rem; }
-.obj-badge {
-  font-family:'IBM Plex Mono',monospace;
-  font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
-  padding:.3rem .7rem; border-radius:20px; white-space:nowrap; flex-shrink:0;
-}
-.badge-done    { background:var(--ok-bg);   color:var(--ok); }
-.badge-warn    { background:var(--warn-bg);  color:var(--warn); }
-.badge-danger  { background:var(--danger-bg);color:var(--danger); }
-.badge-progress{ background:var(--idle-bg);  color:var(--idle); }
-.badge-gold    { background:#FEF3D7;         color:#7A5600; }
+/* TABLE */
+.data-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--text-muted);font-weight:600;padding:.5rem .9rem;
+  border-bottom:2px solid var(--border);text-align:left;white-space:nowrap}
+td{padding:.5rem .9rem;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+.bold{font-weight:600;color:var(--text-main)}
+tfoot td{font-weight:700;color:var(--text-main);border-top:2px solid var(--border);
+  border-bottom:none;font-variant-numeric:tabular-nums}
 
-.obj-body { padding:1.3rem 1.6rem; }
+/* PROGRESS */
+.progress-block{margin-bottom:.7rem}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:13px;margin-bottom:.25rem}
+.progress-pct{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:var(--text-main)}
+.progress-track{height:6px;border-radius:3px;background:var(--border);overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width .4s ease}
+.fill-green{background:var(--green)}
+.fill-gold{background:var(--gold)}
+.fill-danger{background:var(--red)}
+.fill-slate{background:var(--slate)}
 
-/* ── SECTION LABEL ── */
-.section-label {
-  font-family:'IBM Plex Mono',monospace;
-  font-size:9.5px; text-transform:uppercase; letter-spacing:.1em;
-  color:var(--text-muted); margin-bottom:.6rem;
-}
+/* STAGE TRACKER */
+.stage-track{display:flex;gap:0;margin-bottom:1rem;border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden}
+.stage-item{flex:1;padding:.55rem .6rem;text-align:center;border-right:1px solid var(--border);
+  font-size:11.5px;color:var(--text-muted)}
+.stage-item:last-child{border-right:none}
+.stage-dot{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+  display:block;margin-bottom:.2rem}
+.stage-item.done{background:var(--ok-bg);color:var(--ok)}
+.stage-item.done .stage-dot{color:var(--ok)}
+.stage-item.active{background:var(--gold-light);color:#5C3800}
+.stage-item.active .stage-dot{color:#5C3800;font-size:12px}
+.stage-label{line-height:1.2;font-size:10.5px}
+@media(max-width:620px){.stage-track{flex-direction:column}
+  .stage-item{border-right:none;border-bottom:1px solid var(--border)}}
 
-/* ── DATA TABLE ── */
-.data-table-wrap { overflow-x:auto; }
-table { width:100%; border-collapse:collapse; font-size:13.5px; }
-th {
-  font-family:'IBM Plex Mono',monospace; font-size:9.5px;
-  text-transform:uppercase; letter-spacing:.08em;
-  color:var(--text-muted); font-weight:600;
-  padding:.5rem .9rem; border-bottom:2px solid var(--border);
-  text-align:left; white-space:nowrap;
-}
-td { padding:.5rem .9rem; border-bottom:1px solid var(--border); vertical-align:middle; }
-tr:last-child td { border-bottom:none; }
-.num { text-align:right; font-variant-numeric:tabular-nums; font-family:'IBM Plex Mono',monospace; font-size:12.5px; }
-.bold { font-weight:600; color:var(--text-main); }
-tfoot td {
-  font-weight:700; color:var(--text-main);
-  border-top:2px solid var(--border); border-bottom:none;
-  font-variant-numeric:tabular-nums;
-}
+/* NOTICE */
+.notice{background:var(--idle-bg);border-left:3px solid var(--slate);
+  border-radius:0 var(--radius) var(--radius) 0;padding:.6rem 1rem;
+  font-size:12.5px;color:var(--text-muted);margin-top:.8rem}
+.source-note{font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--text-muted);margin-top:.4rem}
 
-/* ── PROGRESS ── */
-.progress-block { margin-bottom:.7rem; }
-.progress-row {
-  display:flex; justify-content:space-between; align-items:baseline;
-  font-size:13px; margin-bottom:.25rem;
-}
-.progress-pct { font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:600; color:var(--text-main); }
-.progress-track {
-  height:6px; border-radius:3px;
-  background:var(--border); overflow:hidden;
-}
-.progress-fill { height:100%; border-radius:3px; transition:width .4s ease; }
-.fill-green  { background:var(--green); }
-.fill-gold   { background:var(--gold); }
-.fill-danger { background:var(--red); }
-.fill-slate  { background:var(--slate); }
+/* TAGS */
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;
+  font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  padding:.15rem .5rem;border-radius:4px;background:var(--surface-2);
+  color:var(--text-muted);border:1px solid var(--border)}
+.tag-hotel{background:var(--navy-mid);color:#C8D8E8;border-color:var(--navy-mid)}
+.tag-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bg)}
+.tag-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bg)}
+.tag-no{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-bg)}
+.tag-out{background:var(--surface-2);color:var(--text-muted);border-color:var(--border)}
+.tag-adv{background:#E8F4FF;color:#1A5C9B;border-color:#C0D8F0}
 
-/* ── STAGE TRACKER ── */
-.stage-track {
-  display:flex; gap:0; margin-bottom:1rem;
-  border:1px solid var(--border); border-radius:var(--radius);
-  overflow:hidden;
-}
-.stage-item {
-  flex:1; padding:.55rem .6rem;
-  text-align:center; border-right:1px solid var(--border);
-  font-size:11.5px; color:var(--text-muted);
-}
-.stage-item:last-child { border-right:none; }
-.stage-dot {
-  font-family:'IBM Plex Mono',monospace;
-  font-size:11px; font-weight:600;
-  display:block; margin-bottom:.2rem;
-}
-.stage-item.done { background:var(--ok-bg); color:var(--ok); }
-.stage-item.done .stage-dot { color:var(--ok); }
-.stage-item.active { background:var(--gold-light); color:#5C3800; }
-.stage-item.active .stage-dot { color:#5C3800; font-size:12px; }
-.stage-label { line-height:1.2; font-size:10.5px; }
-@media(max-width:620px){
-  .stage-track { flex-direction:column; }
-  .stage-item { border-right:none; border-bottom:1px solid var(--border); }
-}
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin:.8rem 0}
+@media(max-width:520px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-block{background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:6px;padding:.75rem 1rem}
+.stat-block.ok{border-top:3px solid var(--green)}
+.stat-block.warn{border-top:3px solid var(--gold)}
+.stat-block.no{border-top:3px solid var(--red)}
+.stat-block.idle{border-top:3px solid var(--slate)}
+.stat-ey{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--text-muted);margin-bottom:.2rem}
+.stat-num{font-family:'DM Serif Display',Georgia,serif;font-size:1.6rem;line-height:1}
+.stat-block.ok .stat-num{color:var(--green)}
+.stat-block.warn .stat-num{color:var(--gold)}
+.stat-block.no .stat-num{color:var(--red)}
+.stat-block.idle .stat-num{color:var(--slate)}
+.stat-sub{font-size:11px;color:var(--text-muted);margin-top:.2rem}
 
-/* ── NOTICE / SOURCE ── */
-.notice {
-  background:var(--idle-bg); border-left:3px solid var(--slate);
-  border-radius:0 var(--radius) var(--radius) 0;
-  padding:.6rem 1rem; font-size:12.5px; color:var(--text-muted);
-  margin-top:.8rem;
-}
-.source-note {
-  font-family:'IBM Plex Mono',monospace; font-size:10px;
-  color:var(--text-muted); margin-top:.4rem;
-}
+/* PENDING SECTION */
+.pending-block{border:1.5px dashed var(--gold);border-radius:var(--radius);
+  padding:1rem 1.2rem;margin-top:1.1rem;background:var(--surface-alt)}
+.pending-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.7rem;
+  display:flex;align-items:center;gap:.5rem}
+.pending-eyebrow::after{content:'';flex:1;height:1px;background:var(--gold);opacity:.3}
 
-/* ── TAG / BADGE ── */
-.tag {
-  display:inline-block;
-  font-family:'IBM Plex Mono',monospace; font-size:9px;
-  font-weight:600; letter-spacing:.05em; text-transform:uppercase;
-  padding:.15rem .5rem; border-radius:4px;
-  background:var(--surface-2); color:var(--text-muted);
-  border:1px solid var(--border);
-}
-.tag-hotel { background:var(--navy-mid); color:#C8D8E8; border-color:var(--navy-mid); }
-.tag-ok    { background:var(--ok-bg);    color:var(--ok); border-color:var(--ok-bg); }
-.tag-warn  { background:var(--warn-bg);  color:var(--warn); border-color:var(--warn-bg); }
-.tag-no    { background:var(--danger-bg);color:var(--danger); border-color:var(--danger-bg); }
-.tag-out   { background:var(--surface-2);color:var(--text-muted); border-color:var(--border); }
+/* MECHANISM LIST */
+.mech-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;margin-top:.7rem}
+@media(max-width:520px){.mech-list{grid-template-columns:1fr}}
+.mech-list li{font-size:13px;display:flex;align-items:flex-start;gap:.4rem}
+.mech-list li::before{content:'→';font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--gold);flex-shrink:0;padding-top:.15rem}
 
-/* ── 3-COL STAT GRID ── */
-.stat-grid {
-  display:grid; grid-template-columns:repeat(3,1fr);
-  gap:.7rem; margin:.8rem 0;
-}
-@media(max-width:520px){ .stat-grid{ grid-template-columns:repeat(2,1fr); } }
-.stat-block {
-  background:var(--surface-alt); border:1px solid var(--border);
-  border-radius:6px; padding:.75rem 1rem;
-}
-.stat-block.ok    { border-top:3px solid var(--green); }
-.stat-block.warn  { border-top:3px solid var(--gold); }
-.stat-block.no    { border-top:3px solid var(--red); }
-.stat-block.idle  { border-top:3px solid var(--slate); }
-.stat-ey {
-  font-family:'IBM Plex Mono',monospace; font-size:9px;
-  text-transform:uppercase; letter-spacing:.08em;
-  color:var(--text-muted); margin-bottom:.2rem;
-}
-.stat-num {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:1.6rem; line-height:1;
-}
-.stat-block.ok   .stat-num { color:var(--green); }
-.stat-block.warn .stat-num { color:var(--gold); }
-.stat-block.no   .stat-num { color:var(--red); }
-.stat-block.idle .stat-num { color:var(--slate); }
-.stat-sub { font-size:11px; color:var(--text-muted); margin-top:.2rem; }
+/* CUMULATIVE */
+.cumulative{background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1rem 1.2rem;margin-top:1rem}
+.cumulative-title{font-family:'IBM Plex Mono',monospace;font-size:9.5px;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:.6rem}
+.cum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media(max-width:520px){.cum-grid{grid-template-columns:1fr 1fr}}
+.cum-label{font-size:12px;color:var(--text-muted);margin-bottom:.2rem}
+.cum-value{font-family:'DM Serif Display',Georgia,serif;font-size:1.3rem;
+  color:var(--text-main);font-variant-numeric:tabular-nums}
+.cum-sub{font-size:11px;color:var(--text-muted);margin-top:.2rem}
 
-/* ── PENDING SECTION ── */
-.pending-block {
-  border:1.5px dashed var(--gold);
-  border-radius:var(--radius); padding:1rem 1.2rem;
-  margin-top:1.1rem; background:var(--surface-alt);
-}
-.pending-eyebrow {
-  font-family:'IBM Plex Mono',monospace; font-size:9.5px;
-  text-transform:uppercase; letter-spacing:.1em;
-  color:var(--gold); margin-bottom:.7rem; display:flex; align-items:center; gap:.5rem;
-}
-.pending-eyebrow::after {
-  content:''; flex:1; height:1px; background:var(--gold); opacity:.3;
-}
+/* M2 TRACKER */
+.m2-track{display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:.8rem 0}
+@media(max-width:620px){.m2-track{grid-template-columns:1fr 1fr}}
+.m2-col{padding:.6rem .8rem;border-right:1px solid var(--border);text-align:center}
+.m2-col:last-child{border-right:none}
+.m2-label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--text-muted);margin-bottom:.25rem}
+.m2-val{font-family:'DM Serif Display',Georgia,serif;font-size:1.3rem;line-height:1;
+  color:var(--text-main);font-variant-numeric:tabular-nums}
+.m2-sub{font-size:10px;color:var(--text-muted);margin-top:.2rem}
+.m2-col.done{background:var(--ok-bg)}
+.m2-col.done .m2-val{color:var(--ok)}
+.m2-col.partial{background:var(--warn-bg)}
+.m2-col.partial .m2-val{color:var(--warn)}
+.m2-col.pending{background:var(--surface-alt)}
+.m2-col.pending .m2-val{color:var(--text-muted)}
 
-/* ── MECHANISM LIST ── */
-.mech-list { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.4rem .8rem; margin-top:.7rem; }
-@media(max-width:520px){ .mech-list{ grid-template-columns:1fr; } }
-.mech-list li { font-size:13px; display:flex; align-items:flex-start; gap:.4rem; }
-.mech-list li::before {
-  content:'→'; font-family:'IBM Plex Mono',monospace;
-  font-size:10px; color:var(--gold); flex-shrink:0; padding-top:.15rem;
-}
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:1.1rem 0}
 
-/* ── CUMULATIVE STRIP ── */
-.cumulative {
-  background:var(--surface-2); border:1px solid var(--border);
-  border-radius:var(--radius); padding:1rem 1.2rem; margin-top:1rem;
-}
-.cumulative-title {
-  font-family:'IBM Plex Mono',monospace; font-size:9.5px;
-  text-transform:uppercase; letter-spacing:.1em;
-  color:var(--text-muted); margin-bottom:.6rem;
-}
-.cum-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; }
-@media(max-width:520px){ .cum-grid{ grid-template-columns:1fr 1fr; } }
-.cum-label { font-size:12px; color:var(--text-muted); margin-bottom:.2rem; }
-.cum-value {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:1.3rem; color:var(--text-main);
-  font-variant-numeric:tabular-nums;
-}
-.cum-sub { font-size:11px; color:var(--text-muted); margin-top:.2rem; }
+/* SUMMARY */
+.summary-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:.5rem}
+.summary-header{background:var(--navy-mid);padding:.7rem 1.6rem}
+.summary-header span{font-family:'DM Serif Display',Georgia,serif;font-size:1.05rem;color:#fff}
 
-/* ── DIVIDER ── */
-.divider { height:1px; background:var(--border); margin:1.1rem 0; }
+/* FOOTER */
+.report-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;
+  margin-top:2rem;font-family:'IBM Plex Mono',monospace;font-size:11px;
+  color:var(--text-muted);border-top:1px solid var(--border);padding-top:.8rem}
 
-/* ── SUMMARY TABLE ── */
-.summary-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-top:.5rem;
-}
-.summary-header {
-  background:var(--navy-mid); padding:.7rem 1.6rem;
-}
-.summary-header span {
-  font-family:'DM Serif Display',Georgia,serif;
-  font-size:1.05rem; color:#fff;
-}
-
-/* ── FOOTER ── */
-.report-footer {
-  display:flex; flex-wrap:wrap; justify-content:space-between;
-  gap:.4rem; margin-top:2rem;
-  font-family:'IBM Plex Mono',monospace; font-size:11px;
-  color:var(--text-muted); border-top:1px solid var(--border);
-  padding-top:.8rem;
-}
-
-/* ── DONUT CHART ── */
-.donut-wrap { display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; margin:.8rem 0; }
-.donut-legend { font-size:12.5px; display:flex; flex-direction:column; gap:.35rem; }
-.donut-legend-item { display:flex; align-items:center; gap:.45rem; }
-.donut-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+/* DONUT */
+.donut-legend{font-size:12.5px;display:flex;flex-direction:column;gap:.35rem}
+.donut-legend-item{display:flex;align-items:center;gap:.45rem}
+.donut-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 </style>
 
 <div class="page">
@@ -408,22 +254,22 @@ tfoot td {
   <!-- KPI TILES -->
   <div class="tiles">
     <div class="tile">
-      <div class="tile-accent" style="background:var(--green)"></div>
+      <div class="tile-accent" style="background:var(--gold)"></div>
       <div class="tile-label">Ingreso Anual Firmado</div>
-      <div class="tile-val">$456K</div>
-      <div class="tile-sub">22.8% de meta anual ($2.0M) · 1 contrato</div>
+      <div class="tile-val">$679K</div>
+      <div class="tile-sub">33.9% de meta anual ($2.0M) · 2 contratos</div>
     </div>
     <div class="tile">
       <div class="tile-accent" style="background:var(--gold)"></div>
       <div class="tile-label">Pipeline Por Cerrar</div>
-      <div class="tile-val">$902K</div>
-      <div class="tile-sub">4 contratos · 285.83 m² · firma Q4</div>
+      <div class="tile-val">$679K</div>
+      <div class="tile-sub">3 contratos · 232.83 m² · firma Q4</div>
     </div>
     <div class="tile">
       <div class="tile-accent" style="background:var(--slate)"></div>
       <div class="tile-label">Independización Energéticos</div>
-      <div class="tile-val">47.2%</div>
-      <div class="tile-sub">25/53 independizados · 7 no viables identificados</div>
+      <div class="tile-val">46.2%</div>
+      <div class="tile-sub">24/52 independizados · 13 no viables</div>
     </div>
   </div>
 
@@ -433,14 +279,14 @@ tfoot td {
       <div class="obj-number">01</div>
       <div class="obj-header-text">
         <div class="obj-title">Colocación de Nuevos Arrendatarios</div>
-        <div class="obj-meta">Ponderación: 50% &nbsp;·&nbsp; Meta anual: $2,000,000 &nbsp;·&nbsp; Regla: solo contratos firmados computan en el avance</div>
+        <div class="obj-meta">Ponderación: 50% &nbsp;·&nbsp; Meta anual: $2,000,000 / 888 m² &nbsp;·&nbsp; Regla: solo contratos firmados computan en el avance</div>
       </div>
       <span class="obj-badge badge-warn">En proceso</span>
     </div>
     <div class="obj-body">
 
       <!-- FIRMADOS -->
-      <div class="section-label">✔ Contratos Firmados al Cierre 3Q (30 sep 2026)</div>
+      <div class="section-label">✔ Contratos Firmados</div>
       <div class="data-table-wrap">
         <table>
           <thead>
@@ -452,7 +298,8 @@ tfoot td {
               <th style="text-align:right">$/m²</th>
               <th style="text-align:right">Renta mensual</th>
               <th style="text-align:right">Ingreso anual</th>
-              <th style="text-align:right">% meta</th>
+              <th style="text-align:right">% meta $</th>
+              <th>Trimestre</th>
             </tr>
           </thead>
           <tbody>
@@ -465,13 +312,29 @@ tfoot td {
               <td class="num">$38,000.00</td>
               <td class="num">$456,000</td>
               <td class="num">22.8%</td>
+              <td><span class="tag tag-ok">Q1 2026</span></td>
+            </tr>
+            <tr>
+              <td class="bold">M.Á. Berzunza Romero</td>
+              <td><span class="tag tag-hotel">1MTAP</span> Plaza One Mty · 5-B</td>
+              <td>Restaurante</td>
+              <td class="num">53.00</td>
+              <td class="num">$349.06</td>
+              <td class="num">$18,550.00</td>
+              <td class="num">$222,600</td>
+              <td class="num">11.1%</td>
+              <td><span class="tag tag-warn">Q4 — Nov 12</span></td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <td colspan="6">Total firmado al 3Q</td>
-              <td class="num">$456,000</td>
-              <td class="num" style="color:var(--warn)">22.8%</td>
+              <td colspan="3">Total firmado</td>
+              <td class="num">253.00 m²</td>
+              <td class="num">—</td>
+              <td class="num">$56,550.00</td>
+              <td class="num">$678,600</td>
+              <td class="num" style="color:var(--warn)">33.9%</td>
+              <td></td>
             </tr>
           </tfoot>
         </table>
@@ -479,28 +342,64 @@ tfoot td {
 
       <div class="notice">
         <strong>Notas de verificación:</strong>
-        Circle K: contrato firmado 1Q 2026; inicio de renta prorrogado a nov-2026 por trámites ante CFE (confirmado en correo E. Boudrant, oct-2026).
+        Circle K: contrato firmado 1Q 2026; inicio de renta prorrogado a nov-2026 por trámites ante CFE (confirmado en correo E. Boudrant, oct-2026). ·
+        Berzunza: contrato enviado oct-2026; firma digital confirmada nov 12, 2026 (Q4). ·
+        Renta mensual / ingreso anual / $/m² calculados sobre superficie contractual.
       </div>
 
-      <!-- PROGRESS BAR OBJ 1 -->
+      <!-- M2 TRACKER POR TRIMESTRE -->
       <div style="margin-top:1.1rem">
+        <div class="section-label">Avance m² por Trimestre · Meta anual: 888 m²</div>
+        <div class="m2-track">
+          <div class="m2-col done">
+            <div class="m2-label">Q1 Jan–Mar</div>
+            <div class="m2-val">200 m²</div>
+            <div class="m2-sub">Circle K</div>
+          </div>
+          <div class="m2-col" style="background:var(--surface-alt);text-align:center">
+            <div class="m2-label">Q2 Apr–Jun</div>
+            <div class="m2-val" style="color:var(--text-muted)">0 m²</div>
+            <div class="m2-sub">sin firma nueva</div>
+          </div>
+          <div class="m2-col" style="background:var(--surface-alt);text-align:center">
+            <div class="m2-label">Q3 Jul–Sep</div>
+            <div class="m2-val" style="color:var(--text-muted)">0 m²</div>
+            <div class="m2-sub">sin firma nueva</div>
+          </div>
+          <div class="m2-col partial">
+            <div class="m2-label">Q4 parcial</div>
+            <div class="m2-val">53 m²</div>
+            <div class="m2-sub">Berzunza</div>
+          </div>
+          <div class="m2-col pending">
+            <div class="m2-label">Por cerrar Q4</div>
+            <div class="m2-val">232.83 m²</div>
+            <div class="m2-sub">3 contratos</div>
+          </div>
+        </div>
+
+        <!-- PROGRESS BARS M2 -->
+        <div class="progress-block">
+          <div class="progress-row">
+            <span>m² firmados vs. meta (888 m²)</span>
+            <span class="progress-pct" style="color:var(--warn)">28.5%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill fill-gold" style="width:28.5%"></div></div>
+        </div>
         <div class="progress-block">
           <div class="progress-row">
             <span>Ingreso anual firmado vs. meta ($2,000,000)</span>
-            <span class="progress-pct" style="color:var(--warn)">22.8%</span>
+            <span class="progress-pct" style="color:var(--warn)">33.9%</span>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill fill-gold" style="width:22.8%"></div>
-          </div>
+          <div class="progress-track"><div class="progress-fill fill-gold" style="width:33.9%"></div></div>
         </div>
       </div>
 
       <div class="divider"></div>
 
-      <!-- PENDING SECTION -->
+      <!-- PENDING -->
       <div class="pending-block">
         <div class="pending-eyebrow">⧖ Por Cerrar — Contratos Autorizados · Firma Q4 2026</div>
-
         <div class="data-table-wrap">
           <table>
             <thead>
@@ -509,26 +408,19 @@ tfoot td {
                 <th>Hotel · Local</th>
                 <th>Giro</th>
                 <th style="text-align:right">m²</th>
+                <th style="text-align:right">$/m²</th>
                 <th style="text-align:right">Renta mensual</th>
                 <th style="text-align:right">Ingreso anual</th>
-                <th>Firma estimada</th>
+                <th>Firma est.</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td class="bold">M.Á. Berzunza Romero</td>
-                <td><span class="tag tag-hotel">1MTAP</span> Plaza One Mty · 5-B</td>
-                <td>Restaurante</td>
-                <td class="num">53.00</td>
-                <td class="num">$18,550.00</td>
-                <td class="num">$222,600</td>
-                <td><span class="tag tag-warn">Nov 2026</span></td>
-              </tr>
               <tr>
                 <td class="bold">Palco / Consorcio C.I.</td>
                 <td><span class="tag tag-hotel">1MTAP</span> Plaza One Mty · 5-A</td>
                 <td>Oficinas Aduanales</td>
                 <td class="num">57.40</td>
+                <td class="num">$400.00</td>
                 <td class="num">$22,960.00</td>
                 <td class="num">$275,520</td>
                 <td><span class="tag tag-warn">Dic 2026</span></td>
@@ -538,6 +430,7 @@ tfoot td {
                 <td><span class="tag tag-hotel">1ACCM</span> One Acapulco · PB-03</td>
                 <td>Farmacia 24h</td>
                 <td class="num">129.53</td>
+                <td class="num">$154.44</td>
                 <td class="num">$20,000.00</td>
                 <td class="num">$240,000</td>
                 <td><span class="tag tag-warn">Dic 2026</span></td>
@@ -547,6 +440,7 @@ tfoot td {
                 <td><span class="tag tag-hotel">1ACCM</span> One Acapulco · PB-02</td>
                 <td>Veterinaria 24h</td>
                 <td class="num">45.90</td>
+                <td class="num">$297.09</td>
                 <td class="num">$13,636.36</td>
                 <td class="num">$163,636</td>
                 <td><span class="tag tag-warn">Dic 2026</span></td>
@@ -555,35 +449,36 @@ tfoot td {
             <tfoot>
               <tr>
                 <td colspan="3">Pipeline Q4 (si se firman todos)</td>
-                <td class="num">285.83 m²</td>
-                <td class="num">$75,146.36</td>
-                <td class="num">$901,756</td>
+                <td class="num">232.83 m²</td>
+                <td class="num">—</td>
+                <td class="num">$56,596.36</td>
+                <td class="num">$679,156</td>
                 <td></td>
               </tr>
             </tfoot>
           </table>
         </div>
-        <div class="source-note">Fuente: Carátulas de Condiciones autorizadas por E. Boudrant (17/nov/2026 y 26/nov/2026). Todos los contratos están en elaboración jurídica. No computan en el avance 3Q hasta firma.</div>
+        <div class="source-note">Fuente: Carátulas de Condiciones autorizadas por E. Boudrant (17/nov/2026 y 26/nov/2026). No computan en el avance hasta firma. $/m² calculado sobre superficie contractual.</div>
       </div>
 
       <!-- CUMULATIVE -->
       <div class="cumulative">
-        <div class="cumulative-title">Proyección Si Se Cierran los 4 Contratos Pendientes (Q4)</div>
+        <div class="cumulative-title">Proyección Si Se Cierran los 3 Contratos Pendientes (Q4)</div>
         <div class="cum-grid">
           <div>
             <div class="cum-label">Ingreso anual acumulado</div>
             <div class="cum-value">$1,357,756</div>
-            <div class="cum-sub">Firmado $456K + Pipeline $902K</div>
+            <div class="cum-sub">Firmado $679K + Pipeline $679K</div>
           </div>
           <div>
-            <div class="cum-label">% de meta anual</div>
+            <div class="cum-label">% de meta anual $</div>
             <div class="cum-value">67.9%</div>
             <div class="cum-sub">vs. meta $2,000,000</div>
           </div>
           <div>
-            <div class="cum-label">m² nuevos Q4 (por cerrar)</div>
-            <div class="cum-value">285.83 m²</div>
-            <div class="cum-sub">En elaboración de contrato</div>
+            <div class="cum-label">m² totales proyectados</div>
+            <div class="cum-value">485.83 m²</div>
+            <div class="cum-sub">54.7% de meta 888 m²</div>
           </div>
         </div>
       </div>
@@ -597,59 +492,66 @@ tfoot td {
       <div class="obj-number">02</div>
       <div class="obj-header-text">
         <div class="obj-title">Independización de Energéticos de Arrendatarios</div>
-        <div class="obj-meta">Ponderación: 25% &nbsp;·&nbsp; 53 arrendatarios analizados &nbsp;·&nbsp; 29 propiedades · Actualizado 3Q 2026</div>
+        <div class="obj-meta">Ponderación: 25% &nbsp;·&nbsp; 52 arrendatarios en base activa &nbsp;·&nbsp; Actualizado 3Q 2026 · Fuente: Diagnóstico 2Q 2026 + correcciones 3Q</div>
       </div>
       <span class="obj-badge badge-progress">En proceso</span>
     </div>
     <div class="obj-body">
 
-      <!-- DONUT via canvas -->
-      <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap; margin-bottom:1rem">
+      <!-- DONUT -->
+      <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:1rem">
         <canvas id="donutChart" width="130" height="130" style="flex-shrink:0"></canvas>
         <div>
           <div class="donut-legend">
-            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--green)"></div><span><strong>25</strong> Independizados <span style="color:var(--text-muted)">(47.2%)</span></span></div>
-            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--gold)"></div><span><strong>21</strong> Acción viable pendiente <span style="color:var(--text-muted)">(39.6%)</span></span></div>
-            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--red)"></div><span><strong>6</strong> No viable <span style="color:var(--text-muted)">(11.3%)</span></span></div>
-            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--slate)"></div><span><strong>1</strong> Arrendatario salió <span style="color:var(--text-muted)">(1.9%)</span></span></div>
+            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--green)"></div><span><strong>24</strong> Independizados <span style="color:var(--text-muted)">(46.2%)</span></span></div>
+            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--gold)"></div><span><strong>15</strong> Acción viable pendiente <span style="color:var(--text-muted)">(28.8%)</span></span></div>
+            <div class="donut-legend-item"><div class="donut-dot" style="background:var(--red)"></div><span><strong>13</strong> No viable <span style="color:var(--text-muted)">(25.0%)</span></span></div>
           </div>
-          <div class="source-note" style="margin-top:.5rem">Total: 53 arrendatarios (31 locales + 22 antenas) · Fuente: Diagnóstico 2Q 2026</div>
+          <div class="source-note" style="margin-top:.5rem">Base activa: 52 arrendatarios (Proyectos Electrónicos excluido — desocupó local Q3).<br>Fuente: Diagnóstico energéticos 2Q 2026 + correcciones confirmadas 3Q 2026.</div>
         </div>
       </div>
 
       <!-- PROGRESS BARS -->
       <div class="progress-block">
         <div class="progress-row">
-          <span>Locales comerciales independizados (13 de 31)</span>
-          <span class="progress-pct">41.9%</span>
+          <span>Total independizados (24 de 52)</span>
+          <span class="progress-pct" style="color:var(--green)">46.2%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill fill-gold" style="width:41.9%"></div></div>
+        <div class="progress-track"><div class="progress-fill fill-green" style="width:46.2%"></div></div>
       </div>
       <div class="progress-block">
         <div class="progress-row">
-          <span>Antenas con electricidad independiente (12 de 22)</span>
-          <span class="progress-pct">54.5%</span>
+          <span>No viable identificados (13 de 52)</span>
+          <span class="progress-pct" style="color:var(--danger)">25.0%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill fill-gold" style="width:54.5%"></div></div>
+        <div class="progress-track"><div class="progress-fill fill-danger" style="width:25%"></div></div>
       </div>
       <div class="progress-block">
         <div class="progress-row">
-          <span>Total independizados (25 de 53)</span>
-          <span class="progress-pct" style="color:var(--green)">47.2%</span>
+          <span>Viable con acción pendiente (15 de 52)</span>
+          <span class="progress-pct" style="color:var(--warn)">28.8%</span>
         </div>
-        <div class="progress-track"><div class="progress-fill fill-green" style="width:47.2%"></div></div>
+        <div class="progress-track"><div class="progress-fill fill-gold" style="width:28.8%"></div></div>
+      </div>
+
+      <!-- SONORA GRILL NOTICE -->
+      <div class="notice" style="border-left-color:var(--ok);background:var(--ok-bg);margin-bottom:.8rem">
+        <strong style="color:var(--ok)">En gestión avanzada:</strong>
+        <span class="tag tag-hotel" style="margin:0 .3rem">FAHE</span> Fiesta Americana Hermosillo · <strong>Sonora Grill (Operadora Valiente)</strong> —
+        Trámite de independización ante CFE en etapa final. Seguimiento a cargo de <strong>Sergio López</strong>.
       </div>
 
       <div class="divider"></div>
 
       <!-- NOT VIABLE TABLE -->
-      <div class="section-label">Casos No Viables Confirmados — Actualización 3Q 2026</div>
+      <div class="section-label">Casos No Viables Confirmados — 13 arrendatarios · 3Q 2026</div>
       <div class="data-table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Arrendatario</th>
-              <th>Hotel · Nomen.</th>
+              <th>Arrendatario · Local</th>
+              <th>Hotel</th>
+              <th>Nomen.</th>
               <th>Servicio</th>
               <th>Justificación técnica</th>
               <th>Clasificación</th>
@@ -658,87 +560,102 @@ tfoot td {
           <tbody>
             <tr>
               <td class="bold">María Irene Vota</td>
-              <td><span class="tag tag-hotel">FICDJ</span> Fiesta Inn Cd. Juárez</td>
-              <td style="white-space:nowrap">⚡ Electricidad</td>
-              <td style="font-size:12.5px">La ejecución requeriría instalación de medidor independiente, acometida exclusiva y adecuaciones en el tablero eléctrico general del hotel. Los costos de obra civil, materiales y trámites ante la CFE representan una inversión con relación costo-beneficio desfavorable para el nivel de consumo del local.</td>
+              <td style="font-size:12.5px">Fiesta Inn Cd. Juárez</td>
+              <td><span class="tag tag-hotel">FICDJ</span></td>
+              <td style="white-space:nowrap;font-size:12px">⚡ Luz</td>
+              <td style="font-size:12px">Medidor independiente y adecuaciones en tablero eléctrico general implican costos de obra civil y trámites CFE que superan el beneficio económico del consumo del local.</td>
               <td><span class="tag tag-no">No viable</span></td>
             </tr>
             <tr>
               <td class="bold">Gloria JH</td>
-              <td><span class="tag tag-hotel">1MTAP</span> One Monterrey Aero.</td>
-              <td style="white-space:nowrap">⚡ Electricidad</td>
-              <td style="font-size:12.5px">La infraestructura eléctrica del inmueble no permite derivar un circuito independiente sin intervenir en el sistema troncal del hotel. Las obras requeridas —ingeniería eléctrica, construcción y trámites ante CFE— implican un alto impacto económico que no se justifica en función del consumo individual del arrendatario.</td>
+              <td style="font-size:12.5px">One Monterrey Aeropuerto</td>
+              <td><span class="tag tag-hotel">1MTAP</span></td>
+              <td style="white-space:nowrap;font-size:12px">⚡ Luz</td>
+              <td style="font-size:12px">La infraestructura eléctrica no permite derivar circuito independiente sin intervenir el sistema troncal del hotel; costos de ingeniería y trámites ante CFE no se justifican ante el consumo individual.</td>
               <td><span class="tag tag-no">No viable</span></td>
             </tr>
             <tr>
-              <td class="bold">Proyectos Electrónicos de Entretenimiento</td>
-              <td><span class="tag tag-hotel">1MTAP</span> One Monterrey Aero.</td>
-              <td style="white-space:nowrap">— N/A</td>
-              <td style="font-size:12.5px">El arrendatario desocupó el local durante el período analizado. No aplica gestión de independización de energéticos.</td>
-              <td><span class="tag tag-out">Salió</span></td>
-            </tr>
-            <tr>
               <td class="bold">DAQU (Dairy Queen)</td>
-              <td><span class="tag tag-hotel">GTIOT</span> Gamma Tijuana Otay</td>
-              <td style="white-space:nowrap">💧 Agua</td>
-              <td style="font-size:12.5px">La red hidráulica del inmueble carece de una derivación individual para este local. La instalación de medidor exclusivo y tuberías independientes requeriría reconfiguración de la red troncal colectiva de los 3 locales del piso, generando un costo de obra civil y trámites ante el organismo operador de agua que no resulta recuperable a través del cobro al arrendatario.</td>
+              <td style="font-size:12.5px">Gamma Tijuana Otay</td>
+              <td><span class="tag tag-hotel">GTIOT</span></td>
+              <td style="white-space:nowrap;font-size:12px">💧 Agua</td>
+              <td style="font-size:12px">Red hidráulica sin derivación individual. Reconfiguración de red troncal colectiva (3 locales) genera costos de obra civil y trámites ante el organismo operador no recuperables vía cobro al arrendatario.</td>
               <td><span class="tag tag-no">Agua: no viable</span></td>
             </tr>
             <tr>
               <td class="bold">Yokomi Sushi</td>
-              <td><span class="tag tag-hotel">GTIOT</span> Gamma Tijuana Otay</td>
-              <td style="white-space:nowrap">💧 Agua</td>
-              <td style="font-size:12.5px">Comparte la red hidráulica colectiva con los demás locales del Gamma Tijuana Otay. La separación individual exigiría obras de mayor envergadura en tuberías comunes, con un costo de inversión desproporcionado respecto al consumo particular del local. La relación costo-beneficio es desfavorable.</td>
+              <td style="font-size:12.5px">Gamma Tijuana Otay</td>
+              <td><span class="tag tag-hotel">GTIOT</span></td>
+              <td style="white-space:nowrap;font-size:12px">💧 Agua</td>
+              <td style="font-size:12px">Misma infraestructura hidráulica colectiva. Separación individual en tuberías comunes genera costos desproporcionados respecto al consumo del local; relación costo-beneficio desfavorable.</td>
               <td><span class="tag tag-no">Agua: no viable</span></td>
             </tr>
             <tr>
               <td class="bold">Julio César Torres</td>
-              <td><span class="tag tag-hotel">GTIOT</span> Gamma Tijuana Otay</td>
-              <td style="white-space:nowrap">💧 Agua</td>
-              <td style="font-size:12.5px">Misma condición que DAQU y Yokomi Sushi: infraestructura hidráulica colectiva sin posibilidad de ramificación individual sin incurrir en costos de obra civil significativos. La inversión requerida en tuberías, medidor y trámites ante el organismo operador no se recuperaría con la facturación de consumo al arrendatario.</td>
+              <td style="font-size:12.5px">Gamma Tijuana Otay</td>
+              <td><span class="tag tag-hotel">GTIOT</span></td>
+              <td style="white-space:nowrap;font-size:12px">💧 Agua</td>
+              <td style="font-size:12px">Idéntica condición que DAQU y Yokomi Sushi. Inversión en tuberías, medidor y trámites ante organismo operador no se recupera con la facturación al arrendatario.</td>
               <td><span class="tag tag-no">Agua: no viable</span></td>
             </tr>
             <tr>
               <td class="bold">Coyotas Lulú</td>
-              <td><span class="tag tag-hotel">FICDO</span> Fiesta Inn Cd. Obregón</td>
-              <td style="white-space:nowrap">⚡ Electricidad</td>
-              <td style="font-size:12.5px">Las condiciones físicas del local y su integración a los sistemas del hotel requieren intervenciones de mayor envergadura para lograr la independización. El alto impacto en costos de gestión, obra civil, adecuaciones eléctricas y trámites ante autoridades competentes determina la inviabilidad económica del proyecto.</td>
+              <td style="font-size:12.5px">Fiesta Inn Cd. Obregón</td>
+              <td><span class="tag tag-hotel">FICDO</span></td>
+              <td style="white-space:nowrap;font-size:12px">⚡ Luz</td>
+              <td style="font-size:12px">Condiciones físicas del local y su integración al sistema eléctrico del hotel requieren intervención de mayor envergadura; alto impacto en costos de obra civil y trámites ante CFE determina inviabilidad económica.</td>
               <td><span class="tag tag-no">No viable</span></td>
+            </tr>
+            <tr>
+              <td class="bold">Zapata (Local Ford)</td>
+              <td style="font-size:12.5px">One Cuautitlán</td>
+              <td><span class="tag tag-hotel">1XCUA</span></td>
+              <td style="white-space:nowrap;font-size:12px">⚡💧 Luz y Agua</td>
+              <td style="font-size:12px">Las gestiones y obras requeridas para independizar tanto electricidad como agua tienen un alto impacto en costos que no se justifican ante el nivel de consumo del local. Clasificación corregida en 3Q 2026.</td>
+              <td><span class="tag tag-no">Luz y agua: no viable</span></td>
+            </tr>
+            <tr>
+              <td style="font-size:12.5px"><strong>Hertz</strong> (Alquiladora de Vehículos Automotores)<br>
+                <strong>Alamo</strong> (Click Mobility)<br>
+                <strong>Sixt</strong> (Auto Arrendadora y Promotora)<br>
+                <strong>Oficina</strong> (J.C. Ayala Olvera)<br>
+                <strong>Corporativo</strong> (Corp. Empresarial Solar)<br>
+                <strong>Gestoría</strong> (Gestoría Administrativa Prof.)
+              </td>
+              <td style="font-size:12.5px">Wyndham Ambassador Monterrey Centro<br><span style="font-size:11px;color:var(--text-muted)">6 locales</span></td>
+              <td><span class="tag tag-hotel">MTYCW</span></td>
+              <td style="white-space:nowrap;font-size:12px">⚡💧 Luz y Agua</td>
+              <td style="font-size:12px">La estructura eléctrica e hidráulica general de la propiedad impide la independización de cualquiera de los 6 locales. Las intervenciones requerirían modificaciones al sistema central del inmueble con un alto impacto económico en costos de ingeniería, obra civil y trámites ante CFE y organismo operador de agua, sin posibilidad de recuperación.</td>
+              <td><span class="tag tag-no">Luz y agua:<br>no viable</span></td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <!-- STAT GRID -->
-      <div class="stat-grid" style="grid-template-columns:repeat(4,1fr); margin-top:.9rem">
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-top:.9rem">
         <div class="stat-block ok">
           <div class="stat-ey">Independizados</div>
-          <div class="stat-num">25</div>
-          <div class="stat-sub">47.2% del total</div>
+          <div class="stat-num">24</div>
+          <div class="stat-sub">46.2% de base activa</div>
         </div>
         <div class="stat-block warn">
           <div class="stat-ey">Acción viable</div>
-          <div class="stat-num">21</div>
-          <div class="stat-sub">pendientes de gestión</div>
+          <div class="stat-num">15</div>
+          <div class="stat-sub">incl. Sonora Grill (CFE final)</div>
         </div>
         <div class="stat-block no">
           <div class="stat-ey">No viable</div>
-          <div class="stat-num">6</div>
-          <div class="stat-sub">confirmados 3Q</div>
-        </div>
-        <div class="stat-block idle">
-          <div class="stat-ey">Salió</div>
-          <div class="stat-num">1</div>
-          <div class="stat-sub">Proyectos Electrónicos</div>
+          <div class="stat-num">13</div>
+          <div class="stat-sub">confirmados 3Q · 1XCUA + GTIOT + FICDO + FICDJ + 1MTAP + MTYCW</div>
         </div>
       </div>
 
-      <p style="font-size:12.5px; color:var(--text-muted); margin-top:.8rem">
-        <strong>Hoteles prioritarios para acción:</strong>
-        <span class="tag tag-hotel">MTYCW</span> Wyndham Mty Centro (6 locales) ·
+      <p style="font-size:12.5px;color:var(--text-muted);margin-top:.8rem">
+        <strong>Hoteles en gestión activa (viable pendiente):</strong>
+        <span class="tag tag-hotel">FAHE</span> Fiesta Americana Hermosillo (Sonora Grill — CFE etapa final) ·
         <span class="tag tag-hotel">FACC</span> F. Americana Condesa Cancún (2 locales — acuerdo contractual) ·
-        <span class="tag tag-hotel">1MTAP</span> One Monterrey Aeropuerto (2 locales, excl. no viables) ·
-        <span class="tag tag-hotel">FIHMO</span> Fiesta Americana Hermosillo.
+        <span class="tag tag-hotel">1MTAP</span> One Monterrey Aeropuerto (excl. Gloria JH) · otros.
       </p>
     </div>
   </div>
@@ -754,58 +671,32 @@ tfoot td {
       <span class="obj-badge badge-done">Operación continua</span>
     </div>
     <div class="obj-body">
-
-      <!-- STAGE TRACKER con 6 etapas -->
       <div class="stage-track">
-        <div class="stage-item done">
-          <div class="stage-dot">✓</div>
-          <div class="stage-label">Diseño funcional</div>
-        </div>
-        <div class="stage-item done">
-          <div class="stage-dot">✓</div>
-          <div class="stage-label">Análisis y dashboard</div>
-        </div>
-        <div class="stage-item done">
-          <div class="stage-dot">✓</div>
-          <div class="stage-label">Diseño y ejecución</div>
-        </div>
-        <div class="stage-item done">
-          <div class="stage-dot">✓</div>
-          <div class="stage-label">Perfeccionamiento</div>
-        </div>
-        <div class="stage-item done">
-          <div class="stage-dot">✓</div>
-          <div class="stage-label">Puesta en marcha</div>
-        </div>
-        <div class="stage-item active">
-          <div class="stage-dot">●</div>
-          <div class="stage-label">Optimización + nuevos mecanismos</div>
-        </div>
+        <div class="stage-item done"><div class="stage-dot">✓</div><div class="stage-label">Diseño funcional</div></div>
+        <div class="stage-item done"><div class="stage-dot">✓</div><div class="stage-label">Análisis y dashboard</div></div>
+        <div class="stage-item done"><div class="stage-dot">✓</div><div class="stage-label">Diseño y ejecución</div></div>
+        <div class="stage-item done"><div class="stage-dot">✓</div><div class="stage-label">Perfeccionamiento</div></div>
+        <div class="stage-item done"><div class="stage-dot">✓</div><div class="stage-label">Puesta en marcha</div></div>
+        <div class="stage-item active"><div class="stage-dot">●</div><div class="stage-label">Optimización + nuevos mecanismos</div></div>
       </div>
-
-      <p style="font-size:13.5px; color:var(--text-body); margin-bottom:.9rem">
+      <p style="font-size:13.5px;color:var(--text-body);margin-bottom:.9rem">
         Al cierre del 3Q la plataforma se encuentra en <strong>operación continua</strong>. Se perfeccionan las funcionalidades existentes y se implementan nuevos mecanismos que permiten la optimización del tiempo y un mejor desempeño en las actividades de arrendamiento. El presente informe, el diagnóstico energético y los análisis de rent roll son producto directo de esta plataforma.
       </p>
-
       <div class="divider"></div>
-
-      <!-- MECANISMOS -->
       <div class="section-label">Mecanismos Nuevos Implementados — 3Q 2026</div>
       <ul class="mech-list">
         <li>Informes de avance trimestral (Q2 y Q3)</li>
         <li>Presentaciones ejecutivas de operaciones</li>
-        <li>Diagnóstico sistematizado de energéticos (53 arrendatarios)</li>
+        <li>Diagnóstico sistematizado de energéticos (52 arrendatarios)</li>
         <li>Análisis de rent roll por propiedad (Acapulco, Monterrey)</li>
         <li>Seguimiento y control de carátulas de condiciones</li>
-        <li>Preparación de propuestas de arrendamiento con justificación de precio por m²</li>
+        <li>Propuestas de arrendamiento con justificación de precio por m²</li>
         <li>Automatización de incrementos de renta (INPC/escalonado)</li>
         <li>Seguimiento de pólizas, permisos y licencias vigentes</li>
       </ul>
-
-      <!-- FUNCIONES BASE -->
-      <div style="margin-top:.9rem; background:var(--surface-alt); border:1px solid var(--border); border-radius:var(--radius); padding:.85rem 1.1rem;">
+      <div style="margin-top:.9rem;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1.1rem">
         <div class="section-label" style="margin-bottom:.5rem">Funcionalidades Base (Operación Desde 2Q)</div>
-        <div style="display:flex; flex-wrap:wrap; gap:.35rem; font-size:12.5px; color:var(--text-muted)">
+        <div style="display:flex;flex-wrap:wrap;gap:.35rem;font-size:12.5px;color:var(--text-muted)">
           <span class="tag tag-ok">Interpretación de contratos</span>
           <span class="tag tag-ok">Incrementos de renta</span>
           <span class="tag tag-ok">Enlace CFDIs</span>
@@ -815,22 +706,19 @@ tfoot td {
           <span class="tag tag-ok">Permisos y licencias</span>
         </div>
       </div>
-
     </div>
   </div>
 
   <!-- ── RESUMEN FINAL ── -->
   <div class="summary-card">
-    <div class="summary-header">
-      <span>Resumen de Cumplimiento — Cierre 3Q 2026</span>
-    </div>
+    <div class="summary-header"><span>Resumen de Cumplimiento — Cierre 3Q 2026</span></div>
     <div class="data-table-wrap">
       <table>
         <thead>
           <tr>
             <th>Objetivo</th>
             <th style="text-align:center">Ponderación</th>
-            <th>Avance 3Q</th>
+            <th>Avance</th>
             <th style="text-align:center">Estatus</th>
           </tr>
         </thead>
@@ -838,19 +726,19 @@ tfoot td {
           <tr>
             <td class="bold">1. Colocación de nuevos arrendatarios</td>
             <td class="num" style="text-align:center">50%</td>
-            <td style="font-size:13px">$456,000 ingreso anual firmado (22.8% meta anual) · 1 contrato Circle K · 4 contratos por cerrar en Q4 ($902K adicionales)</td>
+            <td style="font-size:13px">$678,600 firmado (33.9% meta $) · 253 m² firmados (28.5% meta 888 m²) · 3 contratos por cerrar Q4 ($679K / 232.83 m² adicionales)</td>
             <td style="text-align:center"><span class="obj-badge badge-warn">En proceso</span></td>
           </tr>
           <tr>
             <td class="bold">2. Independización de energéticos</td>
             <td class="num" style="text-align:center">25%</td>
-            <td style="font-size:13px">25/53 independizados (47.2%) · 7 no viables identificados · 21 viables con acción pendiente</td>
+            <td style="font-size:13px">24/52 independizados (46.2%) · 13 no viables identificados y justificados · 15 viables con acción pendiente (Sonora Grill en etapa final CFE)</td>
             <td style="text-align:center"><span class="obj-badge badge-progress">En proceso</span></td>
           </tr>
           <tr>
             <td class="bold">3. Implementación de IA</td>
             <td class="num" style="text-align:center">25%</td>
-            <td style="font-size:13px">Operación continua · 8 nuevos mecanismos implementados en 3Q · plataforma en uso diario</td>
+            <td style="font-size:13px">Operación continua · 8 nuevos mecanismos en 3Q · plataforma en uso diario</td>
             <td style="text-align:center"><span class="obj-badge badge-done">Operación continua</span></td>
           </tr>
         </tbody>
@@ -858,7 +746,6 @@ tfoot td {
     </div>
   </div>
 
-  <!-- FOOTER -->
   <div class="report-footer">
     <span>Elaborado por: <strong>Gerardo Vega Quinto</strong> — Área de Arrendamiento, Fibra Hotel Corporativo</span>
     <span>Tercer Trimestre 2026 &nbsp;·&nbsp; 2026 11 26</span>
@@ -868,43 +755,32 @@ tfoot td {
 
 <script>
 (function(){
-  // Donut chart: 25 indep, 21 viable, 6 no viable, 1 salio
   const canvas = document.getElementById('donutChart');
   if(!canvas) return;
   const ctx = canvas.getContext('2d');
-  const cx = 65, cy = 65, r = 52, ir = 32;
-  const data = [
-    { val:25, color:'#1D6B4F' },
-    { val:21, color:'#B8943A' },
-    { val:6,  color:'#9B2335' },
-    { val:1,  color:'#7A92A8' },
+  const cx=65,cy=65,r=52,ir=32;
+  const data=[
+    {val:24,color:'#1D6B4F'},
+    {val:15,color:'#B8943A'},
+    {val:13,color:'#9B2335'},
   ];
-  const total = data.reduce((s,d)=>s+d.val,0);
-  let startAngle = -Math.PI/2;
+  const total=data.reduce((s,d)=>s+d.val,0);
+  let ang=-Math.PI/2;
   data.forEach(d=>{
-    const sweep = (d.val/total)*2*Math.PI;
-    ctx.beginPath();
-    ctx.moveTo(cx,cy);
-    ctx.arc(cx,cy,r,startAngle,startAngle+sweep);
-    ctx.closePath();
-    ctx.fillStyle = d.color;
-    ctx.fill();
-    startAngle += sweep;
+    const sw=(d.val/total)*2*Math.PI;
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,ang,ang+sw);ctx.closePath();
+    ctx.fillStyle=d.color;ctx.fill();ang+=sw;
   });
-  // inner circle
-  const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  ctx.beginPath();
-  ctx.arc(cx,cy,ir,0,2*Math.PI);
-  ctx.fillStyle = isDark ? '#060F1C' : '#F4F7FA';
-  ctx.fill();
-  // center label
-  ctx.fillStyle = isDark ? '#E4EDF5' : '#0C2340';
-  ctx.font = 'bold 14px "DM Serif Display", Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('53', cx, cy-6);
-  ctx.font = '9px "IBM Plex Mono", monospace';
-  ctx.fillStyle = isDark ? '#6A8BA8' : '#5C7A96';
-  ctx.fillText('total', cx, cy+8);
+  const dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches;
+  ctx.beginPath();ctx.arc(cx,cy,ir,0,2*Math.PI);
+  ctx.fillStyle=dark?'#060F1C':'#F4F7FA';ctx.fill();
+  ctx.fillStyle=dark?'#E4EDF5':'#0C2340';
+  ctx.font='bold 14px "DM Serif Display",Georgia,serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('52',cx,cy-6);
+  ctx.font='9px "IBM Plex Mono",monospace';
+  ctx.fillStyle=dark?'#6A8BA8':'#5C7A96';
+  ctx.fillText('activos',cx,cy+8);
 })();
 </script>
